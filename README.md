@@ -1,59 +1,80 @@
-# CheshireTransformUi
+# Cheshire Transform UI (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+A minimal Angular frontend that models a real-world pattern where the UI is built by a separate delivery team and integrates with a backend via clear API contracts.
 
-## Development server
+This project implements a basic Flights → Booking flow with lazy-loaded feature routes and HTTP interceptors.
 
-To start a local development server, run:
+## Tech
+- Angular (standalone components, lazy-loaded routes)
+- TypeScript
+- HttpClient interceptors (auth + correlation id)
+- SSR-ready build output (optional)
 
+## Getting started
+
+### Prerequisites
+- Node.js 18+ (recommended)
+- Angular CLI installed (optional)
+
+### Install
 ```bash
+npm install
+
+
+
+Run (dev)
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+Open:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+http://localhost:4200/flights
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
+Build
 ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+How the app works
 
-## Running unit tests
+Go to Flights
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Enter From / To / Date
 
-```bash
-ng test
-```
+Click Search
 
-## Running end-to-end tests
+Click Book to open the booking form
 
-For end-to-end (e2e) testing, run:
+Submit passenger details to generate a booking reference
 
-```bash
-ng e2e
-```
+Intended backend contract (CQRS style)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+This UI is designed to integrate with a backend that separates reads (queries) from writes (commands):
 
-## Additional Resources
+Queries
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+GET /api/flights?from=MAN&to=CDG&date=2026-01-07
+
+GET /api/bookings?userId=...
+
+Commands
+
+POST /api/bookings { flightId, passengerName, email }
+
+POST /api/bookings/{id}/cancel
+
+Project structure
+
+src/app/core - cross-cutting concerns (auth, interceptors)
+
+src/app/shared - shared UI and pages
+
+src/app/features - feature areas (flights, bookings)
+
+Next improvements
+
+Replace stubbed data with FlightsApi + BookingsApi
+
+Add loading/error states and retry handling
+
+Add a simple auth flow + route guard
+
+Add unit tests for pages and API clients
